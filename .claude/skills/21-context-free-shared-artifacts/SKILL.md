@@ -1,3 +1,8 @@
+---
+name: 21-context-free-shared-artifacts
+description: Self-contained PR descriptions and backlog cards; no code comments except concise, self-contained doc-comments. Use before writing a PR description or comment, updating a backlog card, or writing or editing a comment or doc-comment in source code.
+---
+
 # Skill 21 — Context-Free Shared Artifacts
 
 **Scope:** Any content an agent produces that will be read by someone outside the current conversation — a PR description or PR comment, a backlog/board card (Skill 14), any other human-facing shared document — and any comment or docstring written into source code, in any subproject.

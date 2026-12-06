@@ -59,7 +59,7 @@ ai-wrapper/
 ├── CLAUDE.md                     ← this file
 ├── .claude/
 │   ├── SKILLS.md                 ← index of skills — see .claude/skills/ for the actual procedures
-│   ├── skills/                   ← one file per skill (01-document-editing.md, 02-database-migration.md, ...)
+│   ├── skills/                   ← one folder per skill (01-document-editing/SKILL.md, ...)
 │   └── agents/
 │       └── overseer.md           ← Level 3 — global architect
 ├── backend/                       ← rename to your real backend project
@@ -229,11 +229,11 @@ Every agent operating in this project must read the following, in order, before 
 
 1. `ARCHITECTURE.md` — **Level 3 agents** read it in full, every time. **Level 2/Level 1 agents** read only the section covering their own subproject (their subproject's own `CLAUDE.md` already restates that section in more detail) — read the full document only when the task explicitly crosses subproject boundaries.
 2. `CLAUDE.md` — this file, in full, every time, every level
-3. The skill files listed in the agent's own `Mandatory reading` section (not the whole skill library) — see `.claude/SKILLS.md`, which is an index, not a procedure document itself. `.claude/skills/13-ask-before-inferring.md` applies to every agent at every level unconditionally.
+3. The skill files listed in the agent's own `Mandatory reading` section (not the whole skill library) — see `.claude/SKILLS.md`, which is an index, not a procedure document itself. `.claude/skills/13-ask-before-inferring/SKILL.md` applies to every agent at every level unconditionally.
 4. The relevant subproject `CLAUDE.md` (if operating within a specific subproject)
 5. Their own agent `.md` file
 
-**Agents must never read every file under `.claude/skills/` at session start, regardless of level or role.** `.claude/SKILLS.md` is the only blanket read. From it: read your role's fixed "always" entries (your own agent file's `Mandatory reading` list), then open any other individual skill file only just-in-time — when the current request actually matches that skill's trigger, not as a precaution.
+**Agents must never read every file under `.claude/skills/` at session start, regardless of level or role.** `.claude/SKILLS.md` is the only blanket read. From it: read your role's fixed "always" entries (your own agent file's `Mandatory reading` list), then open any other individual skill only just-in-time — when the current request actually matches that skill's trigger, not as a precaution. Skills are native Claude Code skills, so the runtime loads a situational skill automatically when the task matches its `description`; an agent may also open one directly when it recognizes the trigger first.
 
 **Exception — documents already read in the current session:** A document in this list does not need to be read again in full if it was already read earlier in the same continuous agent session, **provided no repository sync (Skill 08) has pulled new commits affecting that document since the last time it was read.** If `main` has been pulled since the last read — or the agent cannot confirm it has not — the document must be treated as potentially changed and read again before acting. This applies identically to any skill file opened situationally, not only the fixed mandatory-reading list.
 
@@ -344,3 +344,4 @@ No. Adding, removing, or upgrading any dependency is a protected action and requ
 - 2026-09-15 — Overseer: added "Shared artifact rules" (self-contained PRs/board cards, no code comments except concise self-contained doc-comments) and new Skill 21 (Context-Free Shared Artifacts).
 - 2026-09-18 — Overseer: added "Documentation maintenance rules" (edit in place over duplicating, index growing documents), new Skill 22 (Lean Documentation Maintenance), and an Index to this file.
 - 2026-12-06 — Overseer: skill set optimization — retired Skill 10 (Investigation Hygiene, now enforced by agent runtimes by default), merged Skill 09 into Skill 08 (Repository Sync & Branch Safety), shortened Skills 11, 15, 18 and 20, condensed the sync/branch-safety section and FAQ entries that restated skills, and removed a non-existent `.claude/CLAUDE.md` from the workspace tree.
+- 2026-12-06 — Overseer: moved every skill to the native Claude Code skill format (`.claude/skills/<NN-name>/SKILL.md` with `name`/`description` frontmatter), so the runtime loads situational skills by description; replaced the trigger map in `SKILLS.md` with a note on how skills load.

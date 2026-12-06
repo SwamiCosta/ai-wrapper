@@ -1,3 +1,8 @@
+---
+name: 01-document-editing
+description: PR-gated procedure for proposing changes to CLAUDE.md, ARCHITECTURE.md, an agent .md file, SKILLS.md, or any skill file. Use when the user asks to edit one of these governance documents.
+---
+
 # Skill 01 — Document Editing
 
 **Scope:** Any change to `CLAUDE.md` (root or subproject), an agent `.md` file, `SKILLS.md`, or any file under `.claude/skills/`, in any repository.

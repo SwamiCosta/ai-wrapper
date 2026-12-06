@@ -1,3 +1,8 @@
+---
+name: 22-lean-documentation-maintenance
+description: Edit in place instead of duplicating; keep growing documents concise and indexed. Use before adding to or editing CLAUDE.md, ARCHITECTURE.md, SKILLS.md, a skill file, or any document that accumulates over time.
+---
+
 # Skill 22 — Lean Documentation Maintenance
 
 **Scope:** Any edit to a document that accumulates over time and is read repeatedly by agents or humans — `CLAUDE.md` (root or subproject), `ARCHITECTURE.md`, `SKILLS.md`, any skill file, any hand-maintained reference doc (Skill 06) — in any repository.

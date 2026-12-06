@@ -1,3 +1,8 @@
+---
+name: 14-backlog-task-governance
+description: Read-open, write-gated policy for the project backlog, stable task IDs, and definition of done. Use when asked to read, create, delete, or update a task in the backlog tool.
+---
+
 # Skill 14 — Backlog Task Governance
 
 **Scope:** Any interaction with whatever backlog/task-tracking tool this project uses — Trello, Jira, Linear, GitHub Projects, or a plain markdown file, once one is chosen (see `CLAUDE.md` — Getting started).

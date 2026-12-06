@@ -1,3 +1,8 @@
+---
+name: 17-test-integrity
+description: A failing test is signal: never weaken, skip, or delete it to go green, and never patch flakiness without a root cause. Use when a test is failing or flaky and the fix under consideration touches the test itself.
+---
+
 # Skill 17 — Test Integrity
 
 **Scope:** Any task where a test is failing, flaky, or otherwise not behaving as expected, in any subproject.

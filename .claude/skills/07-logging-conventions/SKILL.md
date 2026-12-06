@@ -1,3 +1,8 @@
+---
+name: 07-logging-conventions
+description: Log levels, correlation IDs, what must never be logged, and where to place log statements. Use when a task adds or changes a log statement; open together with 03-test-coverage.
+---
+
 # Skill 07 — Logging Conventions
 
 **Scope:** Any task that adds or changes a log statement, in any subproject.

@@ -1,3 +1,8 @@
+---
+name: 12-agent-operating-environment
+description: Repository-path declarations, the use-what's-already-running infrastructure rule, and scoped protected-action exceptions. Use when authoring or updating a subproject agent file or subproject CLAUDE.md, or when required local infrastructure seems unavailable.
+---
+
 # Skill 12 — Agent Operating Environment
 
 **Scope:** Every subproject-level agent file and every subproject `CLAUDE.md`, in any subproject with at least one agent defined.

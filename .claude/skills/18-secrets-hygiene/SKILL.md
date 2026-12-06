@@ -1,3 +1,8 @@
+---
+name: 18-secrets-hygiene
+description: Check staged files for secrets before committing; never commit .env files or protected configuration. Use before any commit, especially after a broad git add.
+---
+
 # Skill 18 — Secrets Hygiene
 
 **Scope:** Any commit, in any repository, by any agent.

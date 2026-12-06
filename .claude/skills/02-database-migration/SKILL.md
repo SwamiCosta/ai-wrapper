@@ -1,3 +1,8 @@
+---
+name: 02-database-migration
+description: Rules for database migrations and seeds: keep structure and data changes separate, get per-statement authorization for destructive operations, state a rollback path. Use before any task that touches a database schema or seed data.
+---
+
 # Skill 02 — Database Migration & Reversibility
 
 **Scope:** Any task that changes a database schema or the data in it, in any subproject with a database.

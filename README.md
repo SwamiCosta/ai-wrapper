@@ -2,7 +2,7 @@
 
 A generic starter kit for running software projects with AI coding agents under a defined autonomy hierarchy — extracted from a production multi-project workspace, stripped of anything specific to that workspace's own product or stack.
 
-`CLAUDE.md` and `.claude/skills/*.md` are the canonical rules — this file is a guided tour of them, not a replacement. If anything below ever seems to disagree with `CLAUDE.md`, `CLAUDE.md` wins, and the disagreement is a documentation bug to fix, not a choice to make.
+`CLAUDE.md` and `.claude/skills/*/SKILL.md` are the canonical rules — this file is a guided tour of them, not a replacement. If anything below ever seems to disagree with `CLAUDE.md`, `CLAUDE.md` wins, and the disagreement is a documentation bug to fix, not a choice to make.
 
 ---
 
@@ -45,7 +45,7 @@ ai-wrapper/
 ├── .github/workflows/ci.yml     ← inert placeholder pipeline
 ├── .claude/
 │   ├── SKILLS.md                ← index of the 20 workspace-wide skills
-│   ├── skills/                  ← one file per skill, 01 through 20
+│   ├── skills/                  ← one folder per skill, <NN-name>/SKILL.md
 │   └── agents/overseer.md       ← Level 3 — global architect
 ├── backend/                     ← rename this to your real backend project
 │   ├── CLAUDE.md, Dockerfile, .gitignore
@@ -55,7 +55,7 @@ ai-wrapper/
     └── .claude/agents/frontend-dev.md   ← Level 2 — frontend developer
 ```
 
-`backend/` and `frontend/` are placeholders, not a mandated shape — rename them, drop the one you don't need, or add more sibling projects the same way. See `.claude/skills/05-project-level-skills.md` for when a new subproject deserves its own skills folder.
+`backend/` and `frontend/` are placeholders, not a mandated shape — rename them, drop the one you don't need, or add more sibling projects the same way. See `.claude/skills/05-project-level-skills/SKILL.md` for when a new subproject deserves its own skills folder.
 
 ---
 
@@ -77,7 +77,7 @@ Two multi-repository variants exist for projects that outgrow a single backend+f
 
 ## The 20 skills
 
-Skills are one-file-per-rule procedures under `.claude/skills/`, indexed in `.claude/SKILLS.md` along with a **reading guide by role** (which skills each persona reads always vs. situationally) and a **trigger map** (the exact moment each situational skill applies). No agent reads all 20 at session start — only its own always-tier list, plus whichever situational skill the current task actually triggers.
+Skills are native Claude Code skills under `.claude/skills/<NN-name>/SKILL.md`, indexed in `.claude/SKILLS.md` along with a **reading guide by role** (which skills each persona reads always vs. situationally). Each skill's `description` states when it applies, and the runtime loads a situational skill automatically when the task matches it. No agent reads all 20 at session start — only its own always-tier list, plus whichever situational skill the current task actually triggers.
 
 They group into four themes:
 
