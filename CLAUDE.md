@@ -58,6 +58,7 @@ ai-wrapper/
 ├── ARCHITECTURE.md               ← your project's architecture (fill this in)
 ├── CLAUDE.md                     ← this file
 ├── .claude/
+│   ├── settings.json             ← Claude Code permission rules enforcing part of the protected actions below
 │   ├── SKILLS.md                 ← index of skills — see .claude/skills/ for the actual procedures
 │   ├── skills/                   ← one folder per skill (01-document-editing/SKILL.md, ...)
 │   └── agents/
@@ -170,6 +171,8 @@ The following actions are **never executed without explicit user authorization**
 - Linting, formatting, and compiler configuration files (`.eslintrc`, `tsconfig.json`, `.editorconfig`, etc.)
 
 *Note on this template's own scaffold:* bundling a starter Dockerfile, CI placeholder, or `.editorconfig` as part of this one-time template download is not itself a protected action — that gate is about what an agent does at runtime afterward. Once the project exists, editing any of those same files becomes protected like everywhere else in this list.
+
+*Enforcement:* part of this list is also enforced by Claude Code itself, through `.claude/settings.json`. Merging or approving a pull request with `gh` is refused outright. Merging, rebasing, force pushing, deleting branches or tags, and editing `.env` files always stop for the user's confirmation. Every other protected action is governed by this document alone until the project's stack is chosen and matching rules are added to that file.
 
 ---
 
@@ -345,3 +348,4 @@ No. Adding, removing, or upgrading any dependency is a protected action and requ
 - 2026-09-18 — Overseer: added "Documentation maintenance rules" (edit in place over duplicating, index growing documents), new Skill 22 (Lean Documentation Maintenance), and an Index to this file.
 - 2026-12-06 — Overseer: skill set optimization — retired Skill 10 (Investigation Hygiene, now enforced by agent runtimes by default), merged Skill 09 into Skill 08 (Repository Sync & Branch Safety), shortened Skills 11, 15, 18 and 20, condensed the sync/branch-safety section and FAQ entries that restated skills, and removed a non-existent `.claude/CLAUDE.md` from the workspace tree.
 - 2026-12-06 — Overseer: moved every skill to the native Claude Code skill format (`.claude/skills/<NN-name>/SKILL.md` with `name`/`description` frontmatter), so the runtime loads situational skills by description; replaced the trigger map in `SKILLS.md` with a note on how skills load.
+- 2026-12-06 — Overseer: added `.claude/settings.json`, which enforces the protected Git actions and `.env` edits through Claude Code permission rules (PR merge and approval refused; the rest require user confirmation), and documented it under Protected actions.
