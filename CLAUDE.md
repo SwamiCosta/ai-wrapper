@@ -58,7 +58,6 @@ ai-wrapper/
 ├── ARCHITECTURE.md               ← your project's architecture (fill this in)
 ├── CLAUDE.md                     ← this file
 ├── .claude/
-│   ├── CLAUDE.md                 ← this file (same file, referenced from subprojects)
 │   ├── SKILLS.md                 ← index of skills — see .claude/skills/ for the actual procedures
 │   ├── skills/                   ← one file per skill (01-document-editing.md, 02-database-migration.md, ...)
 │   └── agents/
@@ -248,24 +247,9 @@ Whenever a conversation has gone through a context compaction, summarization, or
 
 ---
 
-### Repository sync — before any action
+### Repository sync and branch safety
 
-Before beginning the task itself — reading project source or task-specific documentation, implementing features, creating branches, running commands, or opening PRs — every agent must synchronize every repository it will interact with:
-
-1. Switch to `main`: `git checkout main`
-2. Pull the latest changes: `git pull`
-
-This does not apply to the agent's own fixed mandatory reading — reading those is how an agent learns this very rule, not an action on the project's current state. Sync once the agent moves on to the task itself.
-
-Apply this to **each repository** involved in the task. A second pull is not required for the same repository within the same task session.
-
----
-
-### Branch safety after human review
-
-Once a PR has been submitted for human review, treat that branch as **potentially already merged** — even if only minutes have passed. Never push additional commits to a reviewed branch without first verifying its PR state (see Skill 09).
-
-If the PR is already merged: switch to `main`, pull, and open a new branch. Never push to a merged branch. This applies equally when resuming work from a previous session.
+Before the task itself (not before the fixed mandatory reading), every agent runs `git checkout main` and `git pull` in each repository it will act in. A branch whose PR has been submitted for review is treated as potentially already merged: verify the PR's state before pushing to it, and if it's merged, branch fresh from an updated `main`. Full procedure: Skill 08.
 
 ---
 
@@ -345,10 +329,10 @@ Follow Skill 01 — always via PR, never a direct edit, and Level 3 only.
 Record your chosen tool here once you've picked one (see Skill 14). Any agent may read it anytime; writing to it (creating or moving cards, updating status) requires the user's explicit request in that session.
 
 **My agent file says to "signal" or "notify" another agent — do I open a PR and stop, or keep going as that agent right now?**
-Stop and produce a handoff report by default — see Skill 11. Only continue immediately, in the same session, as the target agent if the user has explicitly authorized that specific handoff.
+Stop and produce a handoff report by default — see Skill 11.
 
 **Why does my agent file state an exact repo path, and why can't I just start the database/app/dev server myself if it's not running?**
-See Skill 12. Subproject repos are `.gitignore`d from the root, so an isolated worktree won't contain yours — always work against the real checkout path stated in your agent file. Infrastructure (database, app instance, dev server) is something the user already has running before invoking you — use it, never start/stop/restart it or provision a substitute, and stop and report if it's unreachable.
+See Skill 12.
 
 **Can I install unlisted dependencies?**
 No. Adding, removing, or upgrading any dependency is a protected action and requires user authorization — and see Skill 19 before even proposing one.
@@ -359,3 +343,4 @@ No. Adding, removing, or upgrading any dependency is a protected action and requ
 
 - 2026-09-15 — Overseer: added "Shared artifact rules" (self-contained PRs/board cards, no code comments except concise self-contained doc-comments) and new Skill 21 (Context-Free Shared Artifacts).
 - 2026-09-18 — Overseer: added "Documentation maintenance rules" (edit in place over duplicating, index growing documents), new Skill 22 (Lean Documentation Maintenance), and an Index to this file.
+- 2026-12-06 — Overseer: skill set optimization — retired Skill 10 (Investigation Hygiene, now enforced by agent runtimes by default), merged Skill 09 into Skill 08 (Repository Sync & Branch Safety), shortened Skills 11, 15, 18 and 20, condensed the sync/branch-safety section and FAQ entries that restated skills, and removed a non-existent `.claude/CLAUDE.md` from the workspace tree.

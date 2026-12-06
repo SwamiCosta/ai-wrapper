@@ -82,9 +82,7 @@ Skills are one-file-per-rule procedures under `.claude/skills/`, indexed in `.cl
 They group into four themes:
 
 **Core process discipline** — the rules nearly every task touches.
-- **08 · Repository sync** — pull `main` before touching anything, every repository, every task.
-- **09 · Branch safety check** — a branch with an open PR might already be merged; verify before pushing again.
-- **10 · Investigation hygiene** — ask the narrowest question a lookup can answer; discard raw output once it's served its purpose.
+- **08 · Repository sync & branch safety** — pull `main` before touching anything, every repository, every task; a branch with an open PR might already be merged, so verify before pushing again.
 - **11 · Immediate handover** — handing off to another named agent defaults to stop-and-report, not silent same-session continuation.
 - **13 · Ask before inferring** — a fact only the user can supply gets asked for, not guessed at, after one investigation step.
 - **05 · Project-level skills** — when a procedure is subproject-specific enough to live outside this root skill set.
