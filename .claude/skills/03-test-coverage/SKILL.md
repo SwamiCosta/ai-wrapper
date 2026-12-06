@@ -1,3 +1,8 @@
+---
+name: 03-test-coverage
+description: Test coverage baseline and author/test role separation. Use as soon as a task writes or modifies source code, including test code; open together with 07-logging-conventions.
+---
+
 # Skill 03 — Test Coverage
 
 **Scope:** Any task that writes or modifies source code, including test code, in any subproject.

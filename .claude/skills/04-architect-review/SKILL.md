@@ -1,3 +1,8 @@
+---
+name: 04-architect-review
+description: Architect review checklist for a pull request opened by a Level 1 or Level 2 agent. Use when an architect agent is asked to review a PR; open together with 06-documentation-sync.
+---
+
 # Skill 04 — Architect Review
 
 **Scope:** Any pull request opened by a Level 1 or Level 2 agent, in any subproject with a resident Level 3 architect.

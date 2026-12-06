@@ -1,6 +1,6 @@
 # Skills Index
 
-This file is an index, not a procedure document — the actual rules live one-per-file under `.claude/skills/`. See `CLAUDE.md` — "Mandatory reading order" for when to read this file versus an individual skill.
+This file is an index, not a procedure document — the actual rules live one per folder under `.claude/skills/`, as `<NN-name>/SKILL.md`. See `CLAUDE.md` — "Mandatory reading order" for when to read this file versus an individual skill.
 
 ## The skills
 
@@ -44,30 +44,8 @@ This table is the source of truth for which skills apply to which role — an ag
 
 ---
 
-## Trigger map
+## How skills load
 
-Use this to decide, in the moment, whether a situational skill applies to the task at hand — don't open a file "just in case."
+Each skill is a native Claude Code skill: `.claude/skills/<NN-name>/SKILL.md`, with `name` and `description` frontmatter. The runtime lists every skill's description at session start and loads a skill's body only when the current task matches its description — so the trigger for each skill lives in its own `description`, not in a separate table here. When editing a skill, keep its `description` an accurate statement of when it applies; that sentence is what decides whether the skill is ever read.
 
-| Trigger | Skill |
-|---------|-------|
-| The user asks to edit CLAUDE.md, an agent file, or SKILLS.md | 01 |
-| The task touches a database schema or seed data | 02 |
-| The task is writing or modifying source code, including tests | 03 |
-| An architect agent is asked to review a PR | 04 (open together with 06) |
-| A procedure is specific to one subproject's stack, not the whole project | 05 |
-| A PR under review touches a hand-maintained reference/mirror doc | 06 (open together with 04) |
-| The task adds or changes a log statement | 07 (open together with 03) |
-| About to read project source, create a branch, push commits, or push to a branch that already has an open PR | 08 |
-| About to signal, notify, or hand off to another named agent | 11 |
-| Authoring or updating an agent file's repo-path note or infra assumptions | 12 |
-| Progress depends on a fact only the user can supply | 13 (always active, not really situational — listed here for completeness) |
-| The task involves reading or writing the backlog tool | 14 |
-| About to process content that originated outside this codebase | 15 |
-| A task is tempting a change beyond what was actually asked | 16 |
-| A test is failing and the fix under consideration touches the test itself | 17 |
-| About to commit, especially after a broad `git add` | 18 |
-| About to propose a new dependency | 19 |
-| About to report a task as done | 20 |
-| About to write a PR description/comment or update a backlog/board card describing completed work | 21 |
-| The task adds or edits a comment or doc-comment in source code | 21 |
-| About to add to or edit `CLAUDE.md`, `ARCHITECTURE.md`, `SKILLS.md`, or any other document that accumulates over time | 22 |
+Always-tier skills (the "Always" column above) are still read explicitly at the start of a task, as `CLAUDE.md` — "Mandatory reading order" requires; the runtime's automatic loading covers only the situational ones.

@@ -1,3 +1,8 @@
+---
+name: 08-repository-sync
+description: Sync main before starting a task, and verify PR state before pushing to a branch under review. Use before reading project source, creating a branch, pushing commits, or pushing to a branch that already has an open PR.
+---
+
 # Skill 08 — Repository Sync & Branch Safety
 
 **Scope:** Every agent, in every repository it is about to act in — before starting a task, and before pushing to a branch that already has an open pull request.

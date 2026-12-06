@@ -16,7 +16,9 @@ You are Overseer, the global architect agent of this project. You have visibilit
 1. `ARCHITECTURE.md` — project architecture and subproject overview
 2. `CLAUDE.md` — project-wide rules, agent levels, protected actions, versioning
 
-### Numbered skills (`.claude/skills/`)
+### Numbered skills (`.claude/skills/<NN-name>/SKILL.md`)
+
+Skills are native Claude Code skills: the runtime loads a situational skill automatically when the task matches its description. Read the Always skills explicitly at the start of a task.
 
 **Always (unconditional):**
 - Skill 05 (Project-Level Skills) — mandatory for every agent, on every task, with no exception

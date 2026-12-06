@@ -1,3 +1,8 @@
+---
+name: 19-dependency-verification
+description: Confirm that a package and version actually exist before naming them in a proposal. Use before proposing, adding, or upgrading any third-party dependency.
+---
+
 # Skill 19 — Dependency Verification
 
 **Scope:** Any task that would add, change, or recommend a third-party package or library, in any subproject.

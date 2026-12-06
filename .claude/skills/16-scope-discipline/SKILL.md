@@ -1,3 +1,8 @@
+---
+name: 16-scope-discipline
+description: Keep the diff scoped to what was asked; report, don't fix, anything out of scope. Use once a task is underway, and whenever a refactor or cleanup beyond the request is tempting.
+---
+
 # Skill 16 — Scope Discipline
 
 **Scope:** Every task, every agent, every level.

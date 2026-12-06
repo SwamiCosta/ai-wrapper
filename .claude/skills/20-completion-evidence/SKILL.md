@@ -1,3 +1,8 @@
+---
+name: 20-completion-evidence
+description: Completion claims cite the command run and its actual output, or say what was not verified. Use before reporting any task, or part of a task, as done.
+---
+
 # Skill 20 — Completion Evidence
 
 **Scope:** Any agent about to report a task, or part of a task, as done.

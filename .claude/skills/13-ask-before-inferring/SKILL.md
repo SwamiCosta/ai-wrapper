@@ -1,3 +1,8 @@
+---
+name: 13-ask-before-inferring
+description: Classify a question as derivable or not, and ask the user instead of inferring business rules, scope boundaries, or missing spec values. Applies to every agent at all times; use whenever progress depends on a fact only the user can supply.
+---
+
 # Skill 13 — Ask Before Inferring
 
 **Scope:** Any agent, at any point in a task, when progress depends on a fact that only the user can authoritatively provide.

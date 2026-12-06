@@ -1,3 +1,8 @@
+---
+name: 11-immediate-handover
+description: Stop-and-report handoff between named agent personas. Use when about to signal, notify, or hand off to another named agent, or before running another persona as a sub-agent.
+---
+
 # Skill 11 — Immediate Handover
 
 **Scope:** Any agent file that describes one agent "signaling," "notifying," or "handing off" to another named agent as part of a documented workflow, in any subproject.

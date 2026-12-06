@@ -1,3 +1,8 @@
+---
+name: 06-documentation-sync
+description: Same-PR sync of hand-maintained reference docs, plus periodic documentation freshness audits. Use together with 04-architect-review when reviewing a PR, or when checking whether project documentation still matches reality.
+---
+
 # Skill 06 — Documentation Sync & Freshness
 
 **Scope:** Any code change that has a hand-maintained reference or mirror document describing it, and any periodic check of whether project documentation still matches reality.
