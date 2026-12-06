@@ -2,7 +2,9 @@
 
 This file is an index, not a procedure document — the actual rules live one-per-file under `.claude/skills/`. See `CLAUDE.md` — "Mandatory reading order" for when to read this file versus an individual skill.
 
-## The 22 skills
+## The skills
+
+Numbers are stable identifiers and are never reused: 09 (Branch Safety Check) was merged into 08, and 10 (Investigation Hygiene) was retired because agent runtimes now enforce it by default.
 
 | # | Skill | One-line scope |
 |---|-------|-----------------|
@@ -13,9 +15,7 @@ This file is an index, not a procedure document — the actual rules live one-pe
 | 05 | Project-Level Skills | When a procedure belongs in a subproject's own skills folder instead of here |
 | 06 | Documentation Sync & Freshness | Doc updates land in the same delta as the change they describe; periodic staleness checks |
 | 07 | Logging Conventions | Log levels, correlation IDs, what never gets logged |
-| 08 | Repository Sync | Sync-before-work gate |
-| 09 | Branch Safety Check | Verify PR state before pushing to a previously-reviewed branch |
-| 10 | Investigation Hygiene | Narrow-query-first investigation discipline |
+| 08 | Repository Sync & Branch Safety | Sync-before-work gate; verify PR state before pushing to a previously-reviewed branch |
 | 11 | Immediate Handover | Handoff-report-by-default between agent personas |
 | 12 | Agent Operating Environment | Repo-path declarations, use-running-infra, scoped exceptions |
 | 13 | Ask Before Inferring | Derivable vs. not-derivable, ask instead of guessing |
@@ -35,10 +35,10 @@ This file is an index, not a procedure document — the actual rules live one-pe
 
 | Role | Level | Always | Situational (trigger-based) |
 |------|-------|--------|------------------------------|
-| Overseer | 3 | 05, 10, 11, 12, 13 | 01, 02, 03, 04, 06, 07, 08, 09, 14, 15, 16, 17, 18, 19, 20, 21, 22 |
-| *(project) architect* | 3 | 05, 08, 10, 11, 12, 13 | 01, 02, 03, 04, 06, 07, 09, 14, 15, 16, 17, 18, 19, 20, 21, 22 |
-| BackEnd-Dev / FrontEnd-Dev | 2 | 05, 08, 13 | 02, 03, 06, 07, 09, 10, 11, 12, 15, 16, 17, 18, 19, 20, 21, 22 |
-| *(any Level 1 scribe you add)* | 1 | 05, 13 | 10, 11, 15, 16, 20, 21, 22 (rarely — most Level 1 work is narrow enough not to trigger these) |
+| Overseer | 3 | 05, 11, 12, 13 | 01, 02, 03, 04, 06, 07, 08, 14, 15, 16, 17, 18, 19, 20, 21, 22 |
+| *(project) architect* | 3 | 05, 08, 11, 12, 13 | 01, 02, 03, 04, 06, 07, 14, 15, 16, 17, 18, 19, 20, 21, 22 |
+| BackEnd-Dev / FrontEnd-Dev | 2 | 05, 08, 13 | 02, 03, 06, 07, 11, 12, 15, 16, 17, 18, 19, 20, 21, 22 |
+| *(any Level 1 scribe you add)* | 1 | 05, 13 | 11, 15, 16, 20, 21, 22 (rarely — most Level 1 work is narrow enough not to trigger these) |
 
 This table is the source of truth for which skills apply to which role — an agent file's own `Mandatory reading` list should match it. When you add a new persona, add its row here in the same pass, not as a follow-up.
 
@@ -57,9 +57,7 @@ Use this to decide, in the moment, whether a situational skill applies to the ta
 | A procedure is specific to one subproject's stack, not the whole project | 05 |
 | A PR under review touches a hand-maintained reference/mirror doc | 06 (open together with 04) |
 | The task adds or changes a log statement | 07 (open together with 03) |
-| About to read project source, create a branch, or push commits | 08 |
-| About to push a second commit to a branch that already has an open PR | 09 |
-| The answer requires evidence from more than one file, commit, or location | 10 |
+| About to read project source, create a branch, push commits, or push to a branch that already has an open PR | 08 |
 | About to signal, notify, or hand off to another named agent | 11 |
 | Authoring or updating an agent file's repo-path note or infra assumptions | 12 |
 | Progress depends on a fact only the user can supply | 13 (always active, not really situational — listed here for completeness) |
