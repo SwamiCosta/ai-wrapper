@@ -19,6 +19,41 @@ Any document meant to be read by someone outside the current session — a PR de
 - Brevity doesn't excuse ambiguity. A short, self-contained sentence is always preferable to a short, contextual one — summarizing is fine, coding the summary in session-only jargon is not.
 - This rule governs *what* these artifacts must contain once written; it does not change *who* may write them or *when* — Skill 14's read-open/write-gated policy for the backlog, and Skill 01's PR flow, are unaffected.
 
+### Rule — the PR description is the review brief
+
+The description of a PR that changes code is also the agent's completion report: one document, written for a teammate who knows the project but not this task. It describes the code at the branch head, not the plan; where they differ, the deviations section says so. Scale it to the change (Skill 23's tiers): a small change gets two to four lines — what changed and why, where, and how it was checked. A substantial or consequential change uses these sections, leaving out any that would only say "none", except Known gaps:
+
+```markdown
+## Intent
+<The problem and the resulting behavior, in two or three sentences.> <Task ID or spec link.>
+
+## Design as built
+<Which module owns each important rule, one line each. New or changed contracts.>
+<Main path, in Skill 23's call graph format, drawn from the code at head.>
+
+## Where to start reading
+1. `<path>`: <why first: the business rule, the authorization check, the data write>
+Mechanical or generated, skim: `<paths>`
+
+## Decisions
+- <Choice> over <alternative>: <reason>.
+
+## Deviations from the plan
+- <What changed, why, consequence.>
+
+## Verification
+- `ran` `<command>`: <result>
+- `inspected` <what was looked at>
+- `not verified` <what, and why>
+
+## Known gaps
+- <Shortcuts and their limits, skipped work, remaining uncertainty. "None" if there are none.>
+```
+
+- Order "Where to start reading" by consequence, not by directory: business rules, authorization, data writes, migrations and public contracts first.
+- Evidence labels follow Skill 20: never write `ran` for a check that was only planned.
+- After review fixes change the design, the evidence or the gaps, update the description to match.
+
 ### Rule — code comments
 
 An agent never writes inline or block comments in source code, under any circumstance. Code stays comment-free; narrative about why a change was made, what task it belongs to, or what business rule it implements belongs in the task's own document (a spec, a PR description) — never inline in the file.

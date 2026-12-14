@@ -44,7 +44,7 @@ ai-wrapper/
 ├── .gitignore, .editorconfig    ← root-level, stack-neutral
 ├── .github/workflows/ci.yml     ← inert placeholder pipeline
 ├── .claude/
-│   ├── SKILLS.md                ← index of the 20 workspace-wide skills
+│   ├── SKILLS.md                ← index of the 22 workspace-wide skills
 │   ├── skills/                  ← one folder per skill, <NN-name>/SKILL.md
 │   └── agents/overseer.md       ← Level 3 — global architect
 ├── backend/                     ← rename this to your real backend project
@@ -75,9 +75,9 @@ Two multi-repository variants exist for projects that outgrow a single backend+f
 
 ---
 
-## The 20 skills
+## The 22 skills
 
-Skills are native Claude Code skills under `.claude/skills/<NN-name>/SKILL.md`, indexed in `.claude/SKILLS.md` along with a **reading guide by role** (which skills each persona reads always vs. situationally). Each skill's `description` states when it applies, and the runtime loads a situational skill automatically when the task matches it. No agent reads all 20 at session start — only its own always-tier list, plus whichever situational skill the current task actually triggers.
+Skills are native Claude Code skills under `.claude/skills/<NN-name>/SKILL.md`, indexed in `.claude/SKILLS.md` along with a **reading guide by role** (which skills each persona reads always vs. situationally). Each skill's `description` states when it applies, and the runtime loads a situational skill automatically when the task matches it. No agent reads all 22 at session start — only its own always-tier list, plus whichever situational skill the current task actually triggers.
 
 They group into four themes:
 
@@ -92,6 +92,10 @@ They group into four themes:
 - **03 · Test coverage** — authorship and test-writing stay separated by default; baseline is happy-path plus one satisfied/violated rule pair.
 - **04 · Architect review** — every Level 1/2 PR gets a Level 3 review before it reaches the user, checking scope, tests, and doc sync.
 - **06 · Documentation sync & freshness** — a mirrored reference doc updates in the same PR as its source; plus a periodic staleness check beyond what any single PR catches.
+- **21 · Context-free shared artifacts** — PRs and board cards stand on their own; a code PR's description is a review brief with design, reading order and labeled evidence.
+- **22 · Lean documentation maintenance** — edit in place instead of duplicating; growing documents stay concise and indexed.
+- **23 · Proportional planning** — plan depth follows uncertainty and consequence; substantial work gets a living plan file with a call graph, decisions and deviations.
+- **24 · Systematic diagnosis** — reproduce, rank hypotheses, test one at a time, and report the cause without fixing it.
 
 **Engineering practice** — stack-adjacent but still project-wide.
 - **02 · Database migration & reversibility** — migration vs. seed are different operations; destructive statements are gated per-statement; every migration states its rollback path.

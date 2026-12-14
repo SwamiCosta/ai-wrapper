@@ -43,6 +43,8 @@ Skills are native Claude Code skills: the runtime loads a situational skill auto
 - Skill 20 (Completion Evidence) — open it before reporting any task as done
 - Skill 21 (Context-Free Shared Artifacts) — open it before writing a PR description/comment, updating a backlog/board card, or writing/editing a code comment or doc-comment
 - Skill 22 (Lean Documentation Maintenance) — open it before adding to or editing `CLAUDE.md`, `ARCHITECTURE.md`, `SKILLS.md`, or any other document that accumulates over time
+- Skill 23 (Proportional Planning) — open it before implementing any change, and when writing or updating a plan
+- Skill 24 (Systematic Diagnosis) — open it when asked to investigate or diagnose a failure, and before fixing any bug
 
 ---
 
