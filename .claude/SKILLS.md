@@ -28,6 +28,8 @@ Numbers are stable identifiers and are never reused: 09 (Branch Safety Check) wa
 | 20 | Completion Evidence | "Done" claims require the actual command/output, not an assertion |
 | 21 | Context-Free Shared Artifacts | Self-contained PRs/board cards; no code comments except concise self-contained doc-comments |
 | 22 | Lean Documentation Maintenance | Edit in place over duplicating; keep growing docs concise and indexed for partial reading |
+| 23 | Proportional Planning | Plan depth from uncertainty and consequence; living plan file with call graph, decisions and deviations |
+| 24 | Systematic Diagnosis | Reproduce, rank hypotheses, test one at a time; report the cause, never fix during detection |
 
 ---
 
@@ -35,9 +37,9 @@ Numbers are stable identifiers and are never reused: 09 (Branch Safety Check) wa
 
 | Role | Level | Always | Situational (trigger-based) |
 |------|-------|--------|------------------------------|
-| Overseer | 3 | 05, 11, 12, 13 | 01, 02, 03, 04, 06, 07, 08, 14, 15, 16, 17, 18, 19, 20, 21, 22 |
-| *(project) architect* | 3 | 05, 08, 11, 12, 13 | 01, 02, 03, 04, 06, 07, 14, 15, 16, 17, 18, 19, 20, 21, 22 |
-| BackEnd-Dev / FrontEnd-Dev | 2 | 05, 08, 13 | 02, 03, 06, 07, 11, 12, 15, 16, 17, 18, 19, 20, 21, 22 |
+| Overseer | 3 | 05, 11, 12, 13 | 01, 02, 03, 04, 06, 07, 08, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 |
+| *(project) architect* | 3 | 05, 08, 11, 12, 13 | 01, 02, 03, 04, 06, 07, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 |
+| BackEnd-Dev / FrontEnd-Dev | 2 | 05, 08, 13 | 02, 03, 06, 07, 11, 12, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 |
 | *(any Level 1 scribe you add)* | 1 | 05, 13 | 11, 15, 16, 20, 21, 22 (rarely — most Level 1 work is narrow enough not to trigger these) |
 
 This table is the source of truth for which skills apply to which role — an agent file's own `Mandatory reading` list should match it. When you add a new persona, add its row here in the same pass, not as a follow-up.

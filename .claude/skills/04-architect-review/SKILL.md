@@ -13,13 +13,24 @@ A PR from a developer or scribe agent is reviewed by that subproject's Level 3 a
 
 This review step exists specifically to keep authorship and review separate — the same reason Skill 03 separates feature authorship from test authorship. An agent reviewing its own PR under a different persona in the same session collapses that separation; if you're ever tempted to do that, stop and flag it to the user rather than treat it as routine (see Skill 11's note on this).
 
+### Review from a fresh session
+
+The review runs in a session that did not write the change. The reviewer works from the PR itself — its description (the review brief, Skill 21), the diff and the project's documents — never from the authoring conversation. When the work was done in the current session, stop and hand the review off (Skill 11) instead of reviewing it here.
+
 ### What the architect checks
 
-- Does the change match what the task actually asked for (see Skill 16 — scope discipline)?
-- Is test coverage present per Skill 03's baseline?
-- Does any hand-maintained reference or mirror document need a matching update in the same PR (Skill 06 — opened together with this skill)?
-- Does the change touch a protected action without the authorization to match?
-- Does the change introduce an unexplained deviation from this project's documented architecture?
+Three independent axes, each answered on its own:
+
+- **Spec:** does the change match what the task actually asked for, with nothing missing and nothing extra (Skill 16 — scope discipline)?
+- **Standards and architecture:** does it follow this project's documented rules and architecture, with any deviation explained? Does the code match the design the PR description claims? Does any hand-maintained reference or mirror document need a matching update in the same PR (Skill 06 — opened together with this skill)?
+- **Correctness and risk:** concrete bugs, security issues, failure behavior, and whether the test coverage meets Skill 03's baseline. Are the description's `ran` claims real (Skill 20)? Does the change touch a protected action without the authorization to match?
+
+### Reporting the review
+
+- Verdict first: ready for the user, changes requested, or rejected.
+- Verify each finding against the code before reporting it; drop what does not hold up.
+- Tie a standards finding to the documented rule it breaks. A structural concern with no written rule behind it is labeled as a judgment call, not a violation.
+- Missing documentation is reported as a limitation of the review, not replaced by an invented standard.
 
 ### Rationale
 

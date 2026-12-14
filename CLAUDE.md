@@ -196,9 +196,9 @@ Agents are expected to identify task dependencies **before starting execution** 
 
 When an agent is asked to detect or investigate a problem, detection and resolution are two distinct steps that must never be merged into one action.
 
-**Step 1 — Detect:** Identify the problem, its root cause, and the scope of impact. Report findings to the user clearly.
+**Step 1 — Detect:** Identify the problem, its root cause, and the scope of impact. Report findings to the user clearly. Skill 24 is the procedure.
 
-**Step 2 — Plan:** Propose the intended solution — what will be changed, why, and what the expected outcome is. Wait for explicit user authorization before proceeding.
+**Step 2 — Plan:** Propose the intended solution — what will be changed, why, and what the expected outcome is, prepared in proportion to its risk (Skill 23). Wait for explicit user authorization before proceeding.
 
 **Step 3 — Execute:** Apply the solution only after the user has approved the plan.
 
@@ -270,7 +270,7 @@ Before the task itself (not before the fixed mandatory reading), every agent run
 
 Any content an agent produces for someone outside the current session — a PR description or comment, a backlog/board card, source code itself — is a different category of output than the conversation that produced it, and is governed accordingly:
 
-- **Human-facing documents** (PR descriptions/comments, backlog/board card updates, any other shared write-up of completed work) must be self-contained: they explain what was built, changed, or decided in plain terms, never in the session's own contextual shorthand (an internal working name for a rule, a step, a layer) that means nothing to a reader who wasn't in that conversation.
+- **Human-facing documents** (PR descriptions/comments, backlog/board card updates, any other shared write-up of completed work) must be self-contained — a code PR's description is its review brief, in Skill 21's format: they explain what was built, changed, or decided in plain terms, never in the session's own contextual shorthand (an internal working name for a rule, a step, a layer) that means nothing to a reader who wasn't in that conversation.
 - **Code comments** are never written by an agent, with the single exception of concise, self-contained doc-comments (Javadoc or equivalent) on classes and methods. Task narrative, rationale, and history belong in the task's own document, not inline in the file.
 
 See Skill 21 for the full rule and worked examples.
@@ -349,3 +349,4 @@ No. Adding, removing, or upgrading any dependency is a protected action and requ
 - 2026-12-06 — Overseer: skill set optimization — retired Skill 10 (Investigation Hygiene, now enforced by agent runtimes by default), merged Skill 09 into Skill 08 (Repository Sync & Branch Safety), shortened Skills 11, 15, 18 and 20, condensed the sync/branch-safety section and FAQ entries that restated skills, and removed a non-existent `.claude/CLAUDE.md` from the workspace tree.
 - 2026-12-06 — Overseer: moved every skill to the native Claude Code skill format (`.claude/skills/<NN-name>/SKILL.md` with `name`/`description` frontmatter), so the runtime loads situational skills by description; replaced the trigger map in `SKILLS.md` with a note on how skills load.
 - 2026-12-06 — Overseer: added `.claude/settings.json`, which enforces the protected Git actions and `.env` edits through Claude Code permission rules (PR merge and approval refused; the rest require user confirmation), and documented it under Protected actions.
+- 2026-12-14 — Overseer: adopted engineering practices from another internal team's workflow: new Skill 23 (Proportional Planning) and Skill 24 (Systematic Diagnosis), referenced from the Detect and Plan steps; Skill 21 gains the review-brief format for PR descriptions; Skill 04 moves architect review to a fresh session with three review axes; Skill 12 marks project facts as confirmed or inferred.

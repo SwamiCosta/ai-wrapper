@@ -24,6 +24,14 @@ Every subproject `CLAUDE.md` must declare what the user is expected to already h
 
 The *fact* of what infrastructure exists is subproject-specific and belongs in that subproject's own `CLAUDE.md`. The *rule* — use what's running, never substitute, report instead of working around — is what generalizes and doesn't need to be redocumented from scratch each time; each subproject's `CLAUDE.md` only needs to state its own infrastructure shape and reference this skill for the behavioral rule.
 
+### Rule — Facts state how they are known
+
+Every fact a subproject `CLAUDE.md` records about the project — its stack and versions, its required checks, the infrastructure it expects running, where its plans live (Skill 23) — is marked with how it is known: `confirmed` (by the user) or `inferred` (by an agent, from the files, with the date). The file also carries a `Last verified: <YYYY-MM-DD> at <commit>` line.
+
+- When the document and the code disagree, trust the code for what exists, report the drift, and ask before relying on the document for a consequential choice (Skill 13).
+- An agent may draft `inferred` facts; only the user turns one into `confirmed`.
+- A missing fact that matters to the task and cannot be inferred — a required check, a migration owner — is a question for the user, never an invention.
+
 ### Rule — Scoped exceptions to a protected action
 
 A subproject may grant a specific Level 2 agent a narrow, documented exception to one otherwise-protected action, when the exception is strictly read-only or otherwise bounded in a way that doesn't weaken the protection's purpose. When granting one:
